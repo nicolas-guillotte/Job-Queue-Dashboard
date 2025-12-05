@@ -1,0 +1,20 @@
+# Dépendances et artefacts Node.js
+node_modules/
+package-lock.json
+
+# Fichiers d'environnement
+.env
+
+# Logs globaux et internes
+src/utils/logs/
+*.log
+
+# Fichiers générés (PDF, dump, etc.)
+pdfs/
+*.pdf
+dump.rdb
+
+# Fichiers temporaires, OS, IDE
+.DS_Store
+*.swp
+*.swo

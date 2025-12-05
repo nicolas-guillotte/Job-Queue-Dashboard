@@ -1,0 +1,38 @@
+{
+    // Nom du projet
+    "name": "jobqueue",
+
+    // Version actuelle du projet
+    "version": "1.0.0",
+
+    // Fichier principal du projet
+    "main": "index.js",
+
+    // Mots-clés pour améliorer la découvrabilité sur npm
+    "keywords": [
+        "queue",
+        "job",
+        "worker",
+        "redis",
+        "express"
+    ],
+
+    // Auteur du projet (à compléter)
+    "author": "À compléter",
+
+    // Licence du projet (ISC par défaut)
+    "license": "ISC",
+
+    // Courte description du projet
+    "description": "Système de gestion de file de travaux (job queue) basé sur Node.js, Redis et PostgreSQL.",
+
+    // Dépendances nécessaires au fonctionnement du projet
+    "dependencies": {
+        "dotenv": "^17.2.3",      // Gestion des variables d'environnement
+        "express": "^5.2.1",      // Framework web pour Node.js
+        "ioredis": "^5.8.2",      // Client Redis performant
+        "pg": "^8.16.3",          // Client PostgreSQL pour Node.js
+        "uuid": "^8.3.2",         // Génération d'identifiants uniques
+        "winston": "^3.18.3"      // Logger flexible pour Node.js
+    }
+}

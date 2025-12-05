@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Job Queue Dashboard</title>
+    <!-- Actualisation automatique toutes les 5 secondes -->
+    <meta http-equiv="refresh" content="5">
+    <link rel="stylesheet" href="/dashboard.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Bouton pour basculer entre le mode sombre et clair -->
+        <button class="toggle-mode btn" id="toggle-mode" title="Basculer mode sombre/clair">🌙/☀️</button>
+        
+        <h1>Job Queue Dashboard</h1>
+        
+        <!-- Actions principales du dashboard -->
+        <div class="dashboard-actions">
+            <button class="btn" id="refresh-btn">Rafraîchir</button>
+            <span id="killswitch-indicator" class="killswitch-indicator">Kill Switch: ...</span>
+            <button class="btn" id="toggle-killswitch">Activer/Désactiver</button>
+        </div>
+        
+        <!-- Statistiques globales -->
+        <div class="backlog">
+            Backlog total : <b>{{backlog}}</b>
+        </div>
+        <div class="debit">
+            Débit : <b>{{debit}}</b> jobs/s
+        </div>
+        
+        <!-- Files de priorité -->
+        <div class="queue high">
+            <span class="icon">&#128293;</span>
+            <span class="label">Haute priorité</span>
+            <span class="value">{{high}}</span>
+        </div>
+        <div class="queue normal">
+            <span class="icon">&#128187;</span>
+            <span class="label">Priorité normale</span>
+            <span class="value">{{normal}}</span>
+        </div>
+        <div class="queue low">
+            <span class="icon">&#128711;</span>
+            <span class="label">Basse priorité</span>
+            <span class="value">{{low}}</span>
+        </div>
+        <div class="queue processing">
+            <span class="icon">&#9203;</span>
+            <span class="label">En traitement</span>
+            <span class="value">{{processing}}</span>
+        </div>
+        
+        <!-- Zone d'affichage des logs -->
+        <div class="logs" id="logs">
+            <div class="log-line">Chargement des logs...</div>
+        </div>
+        
+        <!-- Section pour les simulations et tests -->
+        <div class="simulations">
+            <h2>Simulations & Tests</h2>
+            <!-- Boutons pour simuler différents scénarios -->
+            <button class="btn simulate-btn" data-type="batch_high">Batch 50 jobs haute priorité</button>
+            <button class="btn simulate-btn" data-type="batch_normal">Batch 50 jobs priorité normale</button>
+            <button class="btn simulate-btn" data-type="batch_low">Batch 50 jobs basse priorité</button>
+            <button class="btn simulate-btn" data-type="fail_jobs">10 jobs en échec</button>
+            <button class="btn simulate-btn" data-type="slow_jobs">10 jobs lents (3s)</button>
+            <button class="btn simulate-btn" data-type="reset" style="background:#ff5370;color:#fff;">
+                Reset (vider queues & jobs)
+            </button>
+            <button class="btn" id="copy-autocannon" style="background:#222;color:#50fa7b;">
+                Copier commande stress test API
+            </button>
+        </div>
+        
+        <!-- Pied de page -->
+        <div class="footer">Actualisation automatique toutes les 5 secondes</div>
+    </div>
+    
+    <!-- Script principal du dashboard -->
+    <script src="/dashboard.js"></script>
+</body>
+</html>
